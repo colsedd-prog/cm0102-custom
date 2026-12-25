@@ -1,0 +1,20 @@
+# Mutacoes da leva136 (ver docs/ROTINAS.md). Uso: python mutacoes.py mutacoes\leva136.py --carreira 2002-06-01 --confirmar 2001-10-01
+MUTACOES = [
+    ('c_angulo', "{ (11 - ang as i16 as i32 / 10) * q } else { q * 2 };", "{ (12 - ang as i16 as i32 / 10) * q } else { q * 2 };"),
+    ('c_forca', "c.wrapping_mul(c).wrapping_mul(c).wrapping_mul(20)", "c.wrapping_mul(c).wrapping_mul(c).wrapping_mul(21)"),
+    ('c_ao_gol', "(chance as f64) < 2.0 || exe::cm3_match_engine_is_path_ahead_clear(m, j, 0) != 0", "(chance as f64) < 2.1 || exe::cm3_match_engine_is_path_ahead_clear(m, j, 0) != 0"),
+    ('c_cabeca', "&& random(in_own as i32 * 500 + 100 + j.staff().sportsmanship()", "&& random(in_own as i32 * 500 + 101 + j.staff().sportsmanship()", "shot handball"),
+    ('c_doze', "&& strength as i32 > (20 - j.moment_agility() as i32) * 7", "&& strength as i32 > (20 - j.moment_agility() as i32) * 8", "shot 0xc from distance"),
+    ('c_volei', "if random(v as i32) > r1 { (j.move_skill(moves::PUSH), 0x2e) }", "if random(v as i32) >= r1 { (j.move_skill(moves::PUSH), 0x2e) }"),
+    ('c_3b', "&& (chance as f64) < 1.41", "&& (chance as f64) < 1.4"),
+    ('c_nota', "let rating_shot = (s1 - s2 - s3 + random(strength as i32)) as i16;", "let rating_shot = (s1 - s2 - s3 + random(strength as i32) + 1) as i16;"),
+    ('c_falta', "if random(ftol(chance as f64 * 5.0 + 2.0)) == 0 {", "if random(ftol(chance as f64 * 5.0 + 3.0)) == 0 {", "shot foul recorded"),
+    ('c_desafiante', "if nota >= rating_shot || random(5) == 0 {", "if nota > rating_shot || random(5) == 0 {"),
+    ('c_chutador', "if checar_chutador && (rating_shot > nota || random(5) == 0) {", "if checar_chutador && (rating_shot >= nota || random(5) == 0) {"),
+    ('c_ajuste_penalti', "if ajustar_no_penalti && random(e.staff().pressure()", "if !ajustar_no_penalti && random(e.staff().pressure()", "shot penalty do desafiante"),
+    ('c_ganho', "more((e + match_player::MATCH_RATING) as *mut i16 , if far { gain.wrapping_mul(2) } else { gain });", "more((e + match_player::MATCH_RATING) as *mut i16 , if far { gain.wrapping_mul(3) } else { gain });"),
+    ('c_cabeca_216', "if r + pj.jumping() as i32 + 3 < read_i8(pe + player_sheet::JUMPING) as i32 {", "if r + pj.jumping() as i32 + 4 < read_i8(pe + player_sheet::JUMPING) as i32 {", "shot header with challenger"),
+    ('c_longe', "let code = if strength < -500 {", "let code = if strength < -400 {", "shot narrates from distance"),
+    ('c_posse', "let v = ftol(rating_shot as f64 * read_f64(rdata::F64_NEG_0_1818181818));", "let v = ftol(rating_shot as f64 * read_f64(rdata::F64_NEG_0_1818181818) * 1.01);"),
+    ('c_19c', "if r >= random(200) {", "if r >= random(201) {"),
+]

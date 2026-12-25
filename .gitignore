@@ -1,0 +1,16 @@
+target/
+jogo/*
+!jogo/cm0102.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.ldb
+*.dat
+*.bin
+*.idx
+*.mp3
+*.wav
+*.png
+*.jpg
+*.bmp

@@ -1,0 +1,20 @@
+# Lote 5a da carreira ampla (28/10/2026): as escapadas das levas 241 a 244 (direitos de TV, selecoes, regens, contratos),
+# numa carreira que passa da Copa e de janeiro de 2003. Uso: python mutacoes.py mutacoes\lote_ampla_5a.py --carreira 2003-01-31 --ligas "ENG ESP ITA FRA BRA JPN AUS USA" --limit 14400
+MUTACOES = [
+    ('cpa_tv_valor', '            exe::finance_add_tv_revenue(exe::financetable_get_club_finance(read_usize(G_FINANCE_TABLE), club), value); // the TV money', '            exe::finance_add_tv_revenue(exe::financetable_get_club_finance(read_usize(0xae2a38), club), value.wrapping_mul(2)); // mutacao: o dobro'),
+    ('cpd_atual_aviso', '        notify_manager_manager(nation); // the notice of the next competition', '        // mutacao: sem o aviso da competicao seguinte'),
+    ('cpd_continente_aviso', '                notify_manager_manager(nation.addr()); // the continent warning', '                // mutacao: sem o aviso do continente'),
+    ('cpe_datas_ano', 'if ya < yb { // o ano antes\n        return -1;', 'if ya < yb { // mutacao: invertido\n        return 1;'),
+    ('cpe_linha_do_clube', 'if read_usize(r) == club { // the club’s row\n                return r;', 'if read_usize(r) == club { // mutacao: nunca acha\n                return 0;'),
+    ('cpg_doador_zero', 'if s > melhor && s > 0 { // the nation’s best', 'if s > melhor && s >= 0 { // mutacao: aceita nota zero'),
+    ('cpg_salario_minimo', 'this.set_wage(if v < 0x37 { 0x37 } else { v }); // the minimum of 55', 'this.set_wage(if v < 0x38 { 0x38 } else { v }); // mutacao: minimo 56'),
+    ('cph_queixas_zero', 'this.set_grievances(0); // the complaints', '*((this.addr() + contract::GRIEVANCES) as *mut u8) = 0; // mutacao: so o byte baixo'),
+    ('cph_lugar_marca', 'if mark == 0 { 4 } else { 3 }', 'if mark == 0 { 3 } else { 4 } // mutacao: trocados'),
+    ('cph_conversas_clube', '&& (club == 0 || read_u32(r + contract_talks::CLUB_ID) == read_u32(club)) // the club', '&& (club == 0 || true) // mutacao: sem o clube'),
+    ('cph_interesse_ordem', 'if *n != 0 {\n        media_crt_qsort(read_u32(this + media_fields::TRANSFER_INTERESTS) as usize, *n, 0x19, 0x757ea0);', 'if *n < 0 {\n        media_crt_qsort(read_u32(this + media_fields::TRANSFER_INTERESTS) as usize, *n, 0x19, 0x757ea0); // mutacao: sem reordenar'),
+    ('cph_pedido_data', 'exe::date_operator_3d(r + 8, (&mut local) as *mut [u8; 8] as usize, r + 0x19);', 'exe::date_operator_3d(r + 8, (&mut local) as *mut [u8; 8] as usize, r + 8); // mutacao: a data fica'),
+    ('cph_desempregado_tecnico', 'manager.current_reputation() < 50 && friendly_random(5) == 0 // the weak manager', 'manager.current_reputation() < 49 && friendly_random(5) == 0 // mutacao: 49'),
+    ('cph_permissao_marca', '*mark(person.addr()) = 0; // the mark without permission', '*mark(person.addr()) &= 0xfe; // mutacao: so o bit 0'),
+    ('cph_olheiro_confere', 'return 0; // the slot changed person', 'return person; // mutacao: sem conferir'),
+    ('cph_sequencia_dias', '< 10 { // less than 10 days ago', '< 9 { // mutacao: 9 dias'),
+]

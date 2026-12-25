@@ -1,0 +1,23 @@
+# Mutações da 234a leva (itens dbo_1, dbo_2, dbo_3, dbo_4, dbp_1, dbp_2, dbp_3). Uso: python mutacoes.py mutacoes\leva234.py --carreira 2002-06-01
+MUTACOES = [
+    ('dbo_defensores', '> 2) as u8 // zagueiros (dbo)', '<= 2) as u8 // mutacao: a resposta invertida (zagueiros)'),
+    ('dbo_meias', '> 2) as u8 // meias (dbo)', '<= 2) as u8 // mutacao: a resposta invertida (meias)'),
+    ('dbo_atacantes', '> 1) as u8 // atacantes (dbo)', '<= 1) as u8 // mutacao: a resposta invertida (atacantes)'),
+    ('dbo_esforcados', '    (n > 4) as u8 // esforcados (dbo)', '    (n <= 4) as u8 // mutacao: a resposta invertida (esforcados)'),
+    ('dbo_goleiro', '            return 1; // goalkeeper fit to play (dbo)', '            return 0; // mutacao: nunca acha o goleiro'),
+    ('dbo_meias_que_roubam', '    (n > 1) as u8 // midfielders who steal the ball (dbo)', '    (n <= 1) as u8 // mutacao: a resposta invertida (meias que roubam)'),
+    ('dbo_atacantes_pelo_alto', '<= 1) as u8 // forwards in the air (dbo)', '> 1) as u8 // mutacao: a resposta invertida (atacantes pelo alto)'),
+    ('dbo_zagueiros_pelo_alto', '<= 1) as u8 // centre-backs in the air (dbo)', '> 1) as u8 // mutacao: a resposta invertida (zagueiros pelo alto)'),
+    ('dbo_zagueiros_rapidos', '<= 1) as u8 // zagueiros rapidos (dbo)', '> 1) as u8 // mutacao: a resposta invertida (zagueiros rapidos)'),
+    ('dbo_atacante_rapido', '    (n > 0) as u8 // atacante rapido (dbo)', '    (n == 0) as u8 // mutacao: a resposta invertida (atacante rapido)'),
+    ('dbo_meias_criativos', '    (n > 1) as u8 // meias criativos (dbo)', '    (n <= 1) as u8 // mutacao: a resposta invertida (meias criativos)'),
+    ('dbo_faixa_de_forca', '    exe::crt_qsort(v.as_mut_ptr() as usize, n as u32, 4, 0x549c30); // the best first (dbo)', '    // mutacao: sem a ordenacao (os primeiros do elenco, nao os melhores)'),
+    ('dbp_reputacao', '    let mut x = v * read_f64(rdata::F64_14) - read_f64(rdata::F64_18); // o peso entre 0 e 10', '    let mut x = v * read_f64(rdata::F64_14) - read_f64(rdata::F64_14); // mutacao: 14 no lugar do 18'),
+    ('dbp_contar_rejeitados', '    count_preferred_people_at_club(Staff(person), club, 0x28) // the rejected ones', '    count_preferred_people_at_club(Staff(person), club, 0x1c) // mutacao: os favoritos no lugar dos rejeitados'),
+    ('dbp_contar_favoritos', '    count_preferred_people_at_club(Staff(person), club, 0x1c) // the favorites', '    count_preferred_people_at_club(Staff(person), club, 0x28) // mutacao: os rejeitados no lugar dos favoritos'),
+    ('dbp_tirar_clube_favorito', '        remove_from_list3(pref + 4, club); // the favorite clubs', '        remove_from_list3(pref + 0x10, club); // mutacao: dos clubes rejeitados'),
+    ('dbp_clube_tirar_favorita', '        remove_from_list3(club.addr() + club::FAV_STAFF1, person); // the club’s favorites', '        remove_from_list3(club.addr() + 0xa7, person); // mutacao: dos rejeitados do clube'),
+    ('dbp_tirar_pessoa_favorita', '        remove_from_list3(pref + preferences::STAFF_FAVOURITE_STAFF1, target); // the favorite people', '        remove_from_list3(pref + preferences::STAFF_DISLIKED_STAFF1, target); // mutacao: das pessoas rejeitadas'),
+    ('dbp_tirar_rejeitada', '        let reg = pref + preferences::STAFF_DISLIKED_STAFF1; // the rejected people', '        let reg = pref + preferences::STAFF_FAVOURITE_STAFF1; // mutacao: das pessoas favoritas'),
+    ('dbp_pessoas_favoritas', '[0x1cusize, 0x20, 0x24].into_iter().enumerate() { // the three favorites', '[0x1cusize, 0x20, 0x20].into_iter().enumerate() { // mutacao: a segunda no lugar da terceira'),
+]

@@ -1,0 +1,25 @@
+# Lote 5b da carreira ampla (28/10/2026): as escapadas das levas 232 a 238 (banco: historicos, comissao, olheiros, vinculos,
+# preferencias, regras por nacao, chaves), numa carreira que passa da Copa e de janeiro de 2003.
+# Uso: python mutacoes.py mutacoes\lote_ampla_5b.py --carreira 2003-01-31 --ligas "ENG ESP ITA FRA BRA JPN AUS USA" --limit 14400
+MUTACOES = [
+    ('dbi_crescer_historico_de_competicoes', '        core::ptr::write_unaligned(row as *mut i32, i); // the new row stores its own index', '        core::ptr::write_unaligned(row as *mut i32, i + 1); // mutacao: o índice + 1'),
+    ('dbi_ordem_do_elenco_pela_habilidade_atual', '        (jb.current_ability() as i32) - (ja.current_ability() as i32) // the highest current ability first', '        (ja.current_ability() as i32) - (jb.current_ability() as i32) // mutacao: a menor primeiro'),
+    ('dbk1_juntar_comissao', '                        if n < k as i32 { // the B team’s staff go to the A team', '                        if n < 0 { // mutacao: a comissao do B nao vai para o A'),
+    ('dbk2_olheiros', '        let o = rd(p.addr() + club::SCOUTS + 4 * j); // the partner’s scouts', '        let o = rd(club.addr() + 0x1b3 + 4 * j); // mutacao: os olheiros do proprio clube no lugar dos do parceiro'),
+    ('dbl_nacao_grande', 'KEY_NATION_SPAIN, KEY_NATION_HOLLAND]; // Holland (nation)', '0x9cf488, 0x9cf488]; // mutacao: sem a Holanda (nação)'),
+    ('dbl_juntar_vinculo', '        write_state_i32(c, 0x3b, id); // the second link', '        // mutacao: o segundo vínculo sem o id'),
+    ('dbl_tirar_vinculo', '        write_state_i32(c, 0x3b, -1); // empties the second link', '        // mutacao: o segundo vínculo fica com o id'),
+    ('dbl_auxiliar', '    p.assistant_manager() // the partner’s assistant', '    rd(club.addr() + 0xd3) // mutacao: o auxiliar do proprio clube no lugar do parceiro'),
+    ('dbl_treinadores', '        let t = rd(p.addr() + club::COACHES + 4 * j); // the partner’s coaches', '        let t = rd(club.addr() + 0x19f + 4 * j); // mutacao: os treinadores do proprio clube no lugar dos do parceiro'),
+    ('dbl_contar_treinadores', '        n = n.wrapping_add(contar(Club(p))); // and the partner’s', '        // mutacao: sem os treinadores do Club(p)arceiro'),
+    ('dbp_clube_tirar_favorita', '        remove_from_list3(club.addr() + club::FAV_STAFF1, person); // the club’s favorites', '        remove_from_list3(club.addr() + 0xa7, person); // mutacao: dos rejeitados do clube'),
+    ('dbp_pessoas_favoritas', '[0x1cusize, 0x20, 0x24].into_iter().enumerate() { // the three favorites', '[0x1cusize, 0x20, 0x20].into_iter().enumerate() { // mutacao: a segunda no lugar da terceira'),
+    ('dbp_tirar_clube_favorito', '        remove_from_list3(pref + 4, club); // the favorite clubs', '        remove_from_list3(pref + 0x10, club); // mutacao: dos clubes rejeitados'),
+    ('dbp_tirar_rejeitada', '        let reg = pref + preferences::STAFF_DISLIKED_STAFF1; // the rejected people', '        let reg = pref + preferences::STAFF_FAVOURITE_STAFF1; // mutacao: das pessoas favoritas'),
+    ('dbr_longitude', '    order_by_city_coordinate(ca, cb, 0x2b) // a longitude', '    order_by_city_coordinate(ca, cb, 0x23) // mutacao: a latitude no lugar da longitude'),
+    ('dbr_fora_da_argentina', '(id != read_u32(KEY_NATION_ARGENTINA)) as u32, // a Argentina', '(id == read_u32(0x9cf218)) as u32, // mutacao: a resposta invertida'),
+    ('dbr_fora_de_arg_fra_cro', 'let keys = [KEY_NATION_ARGENTINA, KEY_NATION_FRANCE, KEY_NATION_CROATIA]; // Argentina, France, Croatia', 'let keys = [0x9cf218usize, 0x9cf218, 0x9cf2ac]; // mutacao: sem a Franca'),
+    ('dbr_pessoas_pelo_nome_completo', 'exe::database_format_staff_name(pb, nb.as_mut_ptr() as usize, 0x7d0, 1);\n    }\n    compare_text_nocase(na.as_ptr(), nb.as_ptr())', 'exe::database_format_staff_name(pb, nb.as_mut_ptr() as usize, 0x7d0, 1);\n    }\n    compare_text_nocase(nb.as_ptr(), na.as_ptr()) // mutacao: a ordem invertida'),
+    ('dbr_confere_nomes', '    for (d, id) in [(4, name), (8, surname), (0xc, common)] {', '    for (d, id) in [(4, name), (0xc, common)] { // mutacao: sem o sobrenome'),
+    ('dbw_continentes', '            match_key_name_chain(name, &CONTINENTES_DAS_CHAVES, i as u32); // continents of the database', '            let mut t = CONTINENTES_DAS_CHAVES; t.swap(1, 2); match_key_name_chain(name, &t, i as u32); // mutacao: Asia e Europa trocadas'),
+]

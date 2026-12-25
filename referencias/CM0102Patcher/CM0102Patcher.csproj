@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{86237030-2E23-4FF6-B0CF-076EF62D3BD0}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CM0102Patcher</RootNamespace>
+    <AssemblyName>CM0102Patcher</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>football.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ByteWriter.cs" />
+    <Compile Include="ClubMover.cs" />
+    <Compile Include="CM2.cs" />
+    <Compile Include="CM9798.cs" />
+    <Compile Include="ExceptionMsgBox.cs" />
+    <Compile Include="FixtureScheduler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FixtureScheduler.Designer.cs">
+      <DependentUpon>FixtureScheduler.cs</DependentUpon>
+    </Compile>
+    <Compile Include="football-api-v3.cs" />
+    <Compile Include="football-api.cs" />
+    <Compile Include="GoHomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GoHomeForm.Designer.cs">
+      <DependentUpon>GoHomeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="History Editor\HistoryEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="History Editor\HistoryEditorForm.Designer.cs">
+      <DependentUpon>HistoryEditorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="History Editor\HistoryLoader.cs" />
+    <Compile Include="ImageConverterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ImageConverterForm.Designer.cs">
+      <DependentUpon>ImageConverterForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LinearExecutableFixUps.cs" />
+    <Compile Include="Logger.cs" />
+    <Compile Include="MiscFunctions.cs" />
+    <Compile Include="NamePatcher.cs" />
+    <Compile Include="NamePatcherProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NamePatcherProgressWindow.Designer.cs">
+      <DependentUpon>NamePatcherProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NoCDPatch.cs" />
+    <Compile Include="OffsetCalculator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OffsetCalculator.Designer.cs">
+      <DependentUpon>OffsetCalculator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Patcher.cs" />
+    <Compile Include="PatcherForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PatcherForm.Designer.cs">
+      <DependentUpon>PatcherForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlayerTransferForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PlayerTransferForm.Designer.cs">
+      <DependentUpon>PlayerTransferForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PlayerTransferScratchPadForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PlayerTransferScratchPadForm.Designer.cs">
+      <DependentUpon>PlayerTransferScratchPadForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PnnQuantizer.cs" />
+    <Compile Include="PresetNameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PresetNameForm.Designer.cs">
+      <DependentUpon>PresetNameForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProcessPatch.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="PictureConvertProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PictureConvertProgressForm.Designer.cs">
+      <DependentUpon>PictureConvertProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RefereePatcher.cs" />
+    <Compile Include="RefereePatcherForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RefereePatcherForm.Designer.cs">
+      <DependentUpon>RefereePatcherForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RegString.cs" />
+    <Compile Include="ResolutionChanger.cs" />
+    <Compile Include="RestorePoint.cs" />
+    <Compile Include="ReviewExeLog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReviewExeLog.Designer.cs">
+      <DependentUpon>ReviewExeLog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RGNConverter.cs" />
+    <Compile Include="MiscPatches.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MiscPatches.Designer.cs">
+      <DependentUpon>MiscPatches.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SaveChanger\SaveChangerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SaveChanger\SaveChangerForm.Designer.cs">
+      <DependentUpon>SaveChangerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SaveChanger\SaveReader2.cs" />
+    <Compile Include="SaveChanger\Structures.cs" />
+    <Compile Include="SaveChanger\SuperStarMaker.cs" />
+    <Compile Include="Scouter\CMCompressedFileStream.cs" />
+    <Compile Include="Scouter\ColumnSelector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scouter\ColumnSelector.Designer.cs">
+      <DependentUpon>ColumnSelector.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Scouter\DataBlocks.cs" />
+    <Compile Include="Scouter\PlayerSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scouter\PlayerSearch.Designer.cs">
+      <DependentUpon>PlayerSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Scouter\SaveReader.cs" />
+    <Compile Include="Scouter\ScoutGrid.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scouter\ScoutGrid.Designer.cs">
+      <DependentUpon>ScoutGrid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Scouter\ScoutList.cs" />
+    <Compile Include="Stadium.cs" />
+    <Compile Include="TMAPI.cs" />
+    <Compile Include="Tools.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tools.Designer.cs">
+      <DependentUpon>Tools.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UpdatingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UpdatingForm.Designer.cs">
+      <DependentUpon>UpdatingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="WuColorQuantizer.cs" />
+    <Compile Include="YearChanger.cs" />
+    <Compile Include="History Editor\YearShifterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="History Editor\YearShifterForm.Designer.cs">
+      <DependentUpon>YearShifterForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ZipStorer.cs" />
+    <EmbeddedResource Include="FixtureScheduler.resx">
+      <DependentUpon>FixtureScheduler.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GoHomeForm.resx">
+      <DependentUpon>GoHomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="History Editor\HistoryEditorForm.resx">
+      <DependentUpon>HistoryEditorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ImageConverterForm.resx">
+      <DependentUpon>ImageConverterForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NamePatcherProgressWindow.resx">
+      <DependentUpon>NamePatcherProgressWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OffsetCalculator.resx">
+      <DependentUpon>OffsetCalculator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PatcherForm.resx">
+      <DependentUpon>PatcherForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PictureConvertProgressForm.resx">
+      <DependentUpon>PictureConvertProgressForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlayerTransferForm.resx">
+      <DependentUpon>PlayerTransferForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PlayerTransferScratchPadForm.resx">
+      <DependentUpon>PlayerTransferScratchPadForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresetNameForm.resx">
+      <DependentUpon>PresetNameForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="RefereePatcherForm.resx">
+      <DependentUpon>RefereePatcherForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MiscPatches.resx">
+      <DependentUpon>MiscPatches.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReviewExeLog.resx">
+      <DependentUpon>ReviewExeLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SaveChanger\SaveChangerForm.resx">
+      <DependentUpon>SaveChangerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scouter\ColumnSelector.resx">
+      <DependentUpon>ColumnSelector.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scouter\PlayerSearch.resx">
+      <DependentUpon>PlayerSearch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Scouter\ScoutGrid.resx">
+      <DependentUpon>ScoutGrid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tools.resx">
+      <DependentUpon>Tools.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="History Editor\YearShifterForm.resx">
+      <DependentUpon>YearShifterForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AITactics.zip" />
+    <EmbeddedResource Include="UpdatingForm.resx">
+      <DependentUpon>UpdatingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="MiscPatches.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="football.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

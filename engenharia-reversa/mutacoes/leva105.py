@@ -1,0 +1,21 @@
+# Mutacoes da leva105 (ver docs/ROTINAS.md). Uso: python mutacoes.py mutacoes\leva105.py --jogo 2001-08-20
+MUTACOES = [
+    ('o_dist', "        dist = (x * x + x + read_f64(rdata::F64_1)) as f32;", "        dist = (x * x + x + read_f64(rdata::F64_0_5)) as f32;"),
+    ('o_cy', "    let cy = ((if flag == 1 { by - 11 } else { by }).abs()) as i8;", "    let cy = ((if flag == 1 { by - 10 } else { by }).abs()) as i8;"),
+    ('o_marca', "                v *= read_f32(rdata::F32_2_25) as f64;", "                v *= read_f32(rdata::F32_0_05000000075) as f64;"),
+    ('o_leitura', "                let k = (atacante.ball_control() as i32).wrapping_add(r2.wrapping_sub(r1).wrapping_mul(6)) as i16;", "                let k = (atacante.ball_control() as i32).wrapping_add(r2.wrapping_sub(r1).wrapping_mul(5)) as i16;"),
+    ('o_folego', "            weight = (p.stamina() as f64 * read_f64(rdata::F64_1ENEG_08) * p.stamina() as f64 * weight as f64) as f32;", "            weight = (p.stamina() as f64 * read_f64(rdata::F64_1ENEG_08) * weight as f64) as f32;"),
+    ('o_c', "                let k = if atacante_t1() { 3 } else if bit100 { 10 } else { 20 };", "                let k = if atacante_t1() { 3 } else if bit100 { 10 } else { 21 };"),
+    ('o_f', "                let k = if atacante_t1() { 3 } else if bit100 { 5 } else { 10 };", "                let k = if atacante_t1() { 3 } else if bit100 { 5 } else { 11 };"),
+    ('o_11', "                let (perto, longe) = if kind == 0x11 { (12, 8) } else { (8, 4) };", "                let (perto, longe) = if kind == 0x11 { (13, 8) } else { (8, 4) };"),
+    ('o_15', "                    let a2 = if random(5) != 0 { -1 } else { 0x2f };", "                    let a2 = if random(6) != 0 { -1 } else { 0x2f };"),
+    ('o_6c', "                    k += 0x514;", "                    k += 0x515;"),
+    ('o_6d', "                } else if m.ball_height() < 2 {", "                } else if m.ball_height() < 3 {"),
+    ('o_letras', "            1 => (0x2d, 0x2c),", "            1 => (0x2b, 0x2c),"),
+    ('o_frente', "                if q.position() >= 0 && ((l == 1 && q.cell_y() < y) || (l == 0 && q.cell_y() > y)) {", "                if q.position() >= 0 && ((l == 1 && q.cell_y() <= y) || (l == 0 && q.cell_y() > y)) {"),
+    ('o_ultimo', "                y <= if u != 0 { read_i8(u + match_player::CELL_Y) } else { 0xc }", "                y < if u != 0 { read_i8(u + match_player::CELL_Y) } else { 0xc }"),
+    ('o_forca10', "                    strength = strength.wrapping_add(random(10));", "                    strength = strength.wrapping_add(random(11));"),
+    ('o_lim', "            let lim = ((leitura + 5) * p.yellow_cards() as i32 + fx * leitura * 14 + leitura * arr * 20) * 25 + 0x14;", "            let lim = ((leitura + 5) * p.yellow_cards() as i32 + fx * leitura * 14 + leitura * arr * 20) * 25 + 0x15;"),
+    ('o_12', "            value_play = value_play.wrapping_add(c * c);", "            value_play = value_play.wrapping_add(c);"),
+    ('o_aceita', "        if best != 0 && v16 <= *rating {", "        if best != 0 && v16 < *rating {"),
+]

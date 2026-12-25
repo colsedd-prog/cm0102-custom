@@ -1,0 +1,1 @@
+# competicoes.py: cobertura.py cm3/code/comp/ _rules.cpp + simular.py --cobertura (8 ligas ate 2002-06-01, modo rust): endereco, prologo, arquivo, chamadas

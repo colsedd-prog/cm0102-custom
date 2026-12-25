@@ -1,0 +1,23 @@
+# Mutações da 235a leva (itens dbq_1, dbq_2, dbq_3, dbr_1, dbr_2, dbr_3, dbr_4). Uso: python mutacoes.py mutacoes\leva235.py --carreira 2002-06-01
+MUTACOES = [
+    ('dbq_clube_favorita', '    database_add_to_preference_list(club.addr() + club::FAV_STAFF1, club.addr() + club::DIS_STAFF1, person, list3_contains(club.addr() + club::FAV_STAFF1, person), force) // the club’s favourites', '    database_add_to_preference_list(club.addr() + 0x9f, club.addr() + 0xa7, person, list3_contains(club.addr() + 0x9b, person), force) // mutacao: uma vaga adiante'),
+    ('dbq_clube_rejeitada', '    database_add_to_preference_list(club.addr() + club::DIS_STAFF1, club.addr() + club::FAV_STAFF1, person, list3_contains(club.addr() + club::DIS_STAFF1, person), force) // the club’s rejected ones', '    database_add_to_preference_list(club.addr() + 0xab, club.addr() + 0x9b, person, list3_contains(club.addr() + 0xa7, person), force) // mutacao: uma vaga adiante'),
+    ('dbq_pessoa_favorita', '    database_add_to_preference_list(pref + preferences::STAFF_FAVOURITE_STAFF1, pref + preferences::STAFF_DISLIKED_STAFF1, other, list3_contains(pref + preferences::STAFF_FAVOURITE_STAFF1, other), force) // the person’s favorites', '    database_add_to_preference_list(pref + preferences::STAFF_FAVOURITE_STAFF2, pref + preferences::STAFF_DISLIKED_STAFF1, other, list3_contains(pref + preferences::STAFF_FAVOURITE_STAFF1, other), force) // mutacao: uma vaga adiante'),
+    ('dbq_clube_rejeitado', '    let list = pref + preferences::STAFF_DISLIKED_CLUBS1; // the rejected clubs', '    let list = pref + preferences::STAFF_DISLIKED_CLUBS2; // mutacao: uma vaga adiante'),
+    ('dbq_esmaecer', '        if read_usize(v) != 0 && random(person.loyalty() as i32 + 15) == 0 { // the favorites', '        if read_usize(v) != 0 && random(read_i8(person.addr() + 0x59) as i32 + 14) == 0 { // mutacao: 14 no lugar do 15'),
+    ('dbq_rejeitadas', '        let p = read_usize(pref + preferences::STAFF_DISLIKED_STAFF1 + 4 * k); // the rejected ones', '        let p = read_usize(pref + preferences::STAFF_FAVOURITE_STAFF1 + 4 * k); // mutacao: as favoritas'),
+    ('dbq_mascara', '    for (k, bit) in [(0x10, 2), (0x11, 4), (0x12, 0x18), (0x13, 0x38), (0x14, 0x30)] {', '    for (k, bit) in [(0x10, 2), (0x11, 4), (0x12, 0x8), (0x13, 0x38), (0x14, 0x30)] { // mutacao: zagueiro sem o 0x10'),
+    ('dbq_contar_mascara', '        if !p.is_null() && !p.player().is_null() && exe::staff_get_natural_position_mask(p) == mask { // the equal ones', '        if !p.is_null() && !p.player().is_null() && exe::staff_get_natural_position_mask(p) != mask { // mutacao: os diferentes'),
+    ('dbq_companheiro', '        rating += oid.wrapping_add(id) % 500; // o desempate pelos ids', '        rating += oid.wrapping_add(id) % 50; // mutacao: % 50 no lugar de % 500'),
+    ('dbr_fora_da_argentina', '(id != read_u32(KEY_NATION_ARGENTINA)) as u32, // a Argentina', '(id == read_u32(0x9cf218)) as u32, // mutacao: a resposta invertida'),
+    ('dbr_fora_de_arg_fra_cro', 'let keys = [KEY_NATION_ARGENTINA, KEY_NATION_FRANCE, KEY_NATION_CROATIA]; // Argentina, France, Croatia', 'let keys = [0x9cf218usize, 0x9cf218, 0x9cf2ac]; // mutacao: sem a Franca'),
+    ('dbr_melanesia', 'KEY_NATION_FIJI, KEY_NATION_VANUATU]) // Melanesian', '0x9cf2f8, 0x9cf2f8]) // mutacao: sem a ultima melanesia'),
+    ('dbr_polinesia', 'KEY_NATION_COOK_ISLANDS, KEY_NATION_WESTERN_SAMOA]; // Polynesian', '0x9cf2a4, 0x9cf2a4]; // mutacao: sem a ultima polinesia'),
+    ('dbr_nome_do_cargo', '        3 | 10 => (0x9b6448, 1),       // "Coach"', '        3 | 10 => (0x9b6440, 1),       // mutacao: "Manager" no lugar de "Coach"'),
+    ('dbr_anos_em_texto', '        years = years.wrapping_sub(1); // the birthday has not come yet', '        // mutacao: sem o desconto do aniversario'),
+    ('dbr_clubes_pelo_nome_curto', '    compare_text_nocase(name(a), name(b))', '    compare_text_nocase(name(b), name(a)) // mutacao: a ordem invertida'),
+    ('dbr_pessoas_pelo_nome_completo', '    compare_text_nocase(na.as_ptr(), nb.as_ptr())', '    compare_text_nocase(nb.as_ptr(), na.as_ptr()) // mutacao: a ordem invertida'),
+    ('dbr_confere_nomes', '    for (d, id) in [(4, name), (8, surname), (0xc, common)] {', '    for (d, id) in [(4, name), (0xc, common)] { // mutacao: sem o sobrenome'),
+    ('dbr_latitude', '    order_by_city_coordinate(ca, cb, 0x23) // a latitude', '    order_by_city_coordinate(ca, cb, 0x2b) // mutacao: a longitude no lugar da latitude'),
+    ('dbr_longitude', '    order_by_city_coordinate(ca, cb, 0x2b) // a longitude', '    order_by_city_coordinate(ca, cb, 0x23) // mutacao: a latitude no lugar da longitude'),
+]

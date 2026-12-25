@@ -1,0 +1,21 @@
+# Mutacoes da leva148 (ver docs/ROTINAS.md). Uso: python mutacoes.py mutacoes\leva148.py --carreira 2002-06-01
+MUTACOES = [
+    ('i_angulo', "ftol((j as f64 / i as f64).abs().atan() * graus + read_f64(rdata::F64_90))", "ftol((j as f64 / i as f64).abs().atan() * graus + read_f64(rdata::F64_90) + 1.0)"),
+    ('i_ceu', "        write_u8(m + engine::ABANDON_MINUTE, if random(2) != 0 { (random(0x19) as u8).wrapping_add(0xf) } else { (random(0x1e) as u8).wrapping_add(0x32) });", "        write_u8(m + engine::ABANDON_MINUTE, if random(2) != 0 { (random(0x19) as u8).wrapping_add(0x10) } else { (random(0x1e) as u8).wrapping_add(0x32) });"),
+    ('i_duracao', "    write_u8(m + engine::SUBSTITUTION_PENDING, 0);\n    write_u16(m + engine::PERIOD_END, 0x1ef);", "    write_u8(m + engine::SUBSTITUTION_PENDING, 0);\n    write_u16(m + engine::PERIOD_END, 0x1f0);"),
+    ('i_folego', "    write_u16(m + engine::LAST_STANCE_CALL_TICK, 0x2710);", "    write_u16(m + engine::LAST_STANCE_CALL_TICK, 0x2700);"),
+    ('i_desvio', "    write_u16(m + engine::BALL_DIRECTION, 0xb4);", "    write_u16(m + engine::BALL_DIRECTION, 0xb5);"),
+    ('i_campo', "    write_u32(m + engine::TEMPO_ROLL_A, 0x40c00000);", "    write_u32(m + engine::TEMPO_ROLL_A, 0x40d00000);"),
+    ('i_gramado', "        write_u32(m + 0x91d6, 0x5a);", "        write_u32(m + 0x91d6, 0x5b);"),
+    ('i_desgaste', "let t = (read_f64(rdata::F64_100) - x) as f32;", "let t = (read_f64(rdata::F64_100) - x + 1.0) as f32;"),
+    ('i_peso', "let a = (ga * read_f64(rdata::F64_0_0001) + read_f64(rdata::F64_5)) - x * read_f64(rdata::F64_0_3333333333);", "let a = (ga * read_f64(rdata::F64_0_0001) + read_f64(rdata::F64_5) + 1.0) - x * read_f64(rdata::F64_0_3333333333);"),
+    ('i_saida', "            write_u8(m + engine::NEXT_KICKOFF_SIDE, 1);\n            write_u8(m + engine::POSSESSION_SIDE, 0);", "            write_u8(m + engine::NEXT_KICKOFF_SIDE, 0);\n            write_u8(m + engine::POSSESSION_SIDE, 1);"),
+    ('i_pontos', "                    if p > 5 && (p as i32) > random(0x1e) {", "                    if p > 6 && (p as i32) > random(0x1e) {", "prematch unhappy with position"),
+    ('i_ficha', "                    p += if f5b == 1 { 0x14 } else if f5b < 6 { 0xa } else { 5 };", "                    p += if f5b == 1 { 0x14 } else if f5b < 6 { 0xb } else { 5 };", "prematch unhappy with position"),
+    ('i_interesse', "            let r = random(7);\n            if (pe.leadership() as i32) > r + 6", "            let r = random(8);\n            if (pe.leadership() as i32) > r + 6", "prematch interest"),
+    ('i_forma', "            if form < 0x17 {\n                let m1", "            if form < 0x18 {\n                let m1", "prematch form down"),
+    ('i_alta', "            } else if form > 0x20 {", "            } else if form > 0x1f {", "prematch form up"),
+    ('i_contrato', "                let r = random(200) + 0x32;", "                let r = random(200) + 0x33;", "prematch end of contract"),
+    ('i_insatisfeito', "                push_prematch_event(m, f, club, 0, 0, k as u8, 0x13);", "                push_prematch_event(m, f, club, 0, 0, k as u8, 0x14);", "prematch unhappy"),
+    ('i_marcador', "    write_u16(m + engine::LAST_SHOT_MINUTE, 0xffff);", "    write_u16(m + engine::LAST_SHOT_MINUTE, 0);"),
+]

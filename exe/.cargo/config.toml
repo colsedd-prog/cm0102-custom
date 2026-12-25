@@ -1,0 +1,9 @@
+[build]
+target = "i686-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+linker = "D:\\aconvert\\CM0102-2.0.5\\CM0102-2.0.5\\link_x64.bat"
+
+[target.i686-pc-windows-msvc]
+linker = "D:\\aconvert\\CM0102-2.0.5\\CM0102-2.0.5\\link_x86.bat"
+rustflags = ["-C", "target-feature=+crt-static"]

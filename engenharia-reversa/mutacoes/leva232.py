@@ -1,0 +1,23 @@
+# Mutações da 232a leva (itens dbi_1, dbi_2, dbi_3, dbj_1, dbj_2, dbk_1, dbk_2). Uso: python mutacoes.py mutacoes\leva232.py --prova-save 232
+MUTACOES = [
+    ('dbi_liberar_historico_de_pessoas', '    covered!("database free people history");', '    covered!("database free people history");\n    if true { return; } // mutacao: não libera (a tabela fica e vai para o save)'),
+    ('dbi_liberar_historico_de_premios', '    covered!("database free award history");', '    covered!("database free award history");\n    if true { return; } // mutacao: não libera (a tabela fica e vai para o save)'),
+    ('dbi_crescer_historico_de_competicoes', '        core::ptr::write_unaligned(row as *mut i32, i); // the new row stores its own index', '        core::ptr::write_unaligned(row as *mut i32, i + 1); // mutacao: o índice + 1'),
+    ('dbi_ordem_dos_clubes_pela_reputacao', '        1 // the lowest reputation afterwards', '        -1 // mutacao: a de menor reputação antes'),
+    ('dbi_ordem_do_elenco_pela_habilidade', '    ability(Staff(pb)) as i32 - ability(Staff(pa)) as i32 // the largest first', '    ability(Staff(pa)) as i32 - ability(Staff(pb)) as i32 // mutacao: a menor primeiro'),
+    ('dbi_ordem_do_elenco_pela_habilidade_atual', '        (jb.current_ability() as i32) - (ja.current_ability() as i32) // the highest current ability first', '        (ja.current_ability() as i32) - (jb.current_ability() as i32) // mutacao: a menor primeiro'),
+    ('dbi_normalizar_atributos_fisicos_do_jogador', '    let target = if s < -40 { -40 } else if s > 0 { 0 } else { s }; // physical target', '    let target = if s < -40 { -40 } else if s > 0 { 0 } else { s }; // physical target\n    let target = target - 1; // mutacao: o alvo do reequilíbrio físico − 1'),
+    ('dbi_segundo_nome_pelo_peso', '            return row(escolhido); // the second name with the highest weight', '            return row(escolhido.wrapping_add(1)); // mutacao: o nome seguinte'),
+    ('dbi_normalizar_atributos_do_jogador', '    rebalance_attr_vector(v, (lados as i8).wrapping_add(2), ponderados as i8, player, -20, &[],', '    rebalance_attr_vector(v, (lados as i8).wrapping_add(2), ponderados as i8, player, -21, &[], // mutacao: alvo −21'),
+    ('dbj1_clubes', '|b| (b.max(1) as u16).wrapping_mul(500)', '|b| (b as u16).wrapping_mul(500)'),
+    ('dbj1_nao_jogadores', '(0x23, 4, 8)', '(0x23, 4, 7)'),
+    ('dbj1_jogadores', '(0xf, 1, 55)', '(0xf, 1, 54)'),
+    ('dbj2_competicoes', '(0x59, 4, 4)', '(0x59, 4, 3)'),
+    ('dbj2_nacao', '(id as usize).wrapping_mul(109))', '(id as usize).wrapping_mul(108))'),
+    ('dbj2_clube_curto', '.wrapping_add(0x34) // short name in the row', '.wrapping_add(0x33) // short name in the row'),
+    ('dbk1_cortar_elencos', '                while k >= 0 && total > 48 { // the combined squad at 48', '                while k >= 0 && total > 47 { // mutacao: o elenco conjunto a 47'),
+    ('dbk1_juntar_comissao', '                        if n < k as i32 { // the B team’s staff go to the A team', '                        if n < 0 { // mutacao: a comissao do B nao vai para o A'),
+    ('dbk1_indice_de_nomes', '                        write_i32(e + d_quantos, quantos); // group size', '                        write_i32(e + d_quantos, quantos + 1); // mutacao: a quantidade do grupo + 1'),
+    ('dbk2_tirar_pessoa', '            person.set_club_job(Club(0)); // detaches the person from the club', '            // mutacao: a pessoa fica com o clube (+Club(0)x39) depois de sair'),
+    ('dbk2_olheiros', '        let o = rd(p.addr() + club::SCOUTS + 4 * j); // the partner’s scouts', '        let o = rd(club.addr() + 0x1b3 + 4 * j); // mutacao: os olheiros do proprio clube no lugar dos do parceiro'),
+]

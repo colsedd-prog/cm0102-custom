@@ -1,0 +1,80 @@
+﻿/// An immediate of an instruction of the original, read from the running exe: the screen width and height - 1
+/// (799 and 599; 1919 and 1079 in the 1080 exe, which patches them).
+pub(crate) unsafe fn exe_immediate(immediate: *const i32) -> i32 {
+    core::ptr::read_unaligned(immediate)
+}
+
+/// Whether the running exe scales the coordinates of `Display::add_item` and `Display::add_area` to 1920 Ã— 1080: the
+/// 1080 exe (resolucao.py) sends their entries to its stubs and moves add_item's prologue down, so the byte at
+/// 0x55f997 is no longer the 800 Ã— 600 exe's `mov esi, ecx` (0x8b). (The entries themselves hold the DLL's jumps.)
+pub(crate) unsafe fn display_coords_scaled() -> bool {
+    (0x55f997 as *const u8).read() != 0x8b
+}
+
+/// An x of the 800 Ã— 600 layout on the 1920 Ã— 1080 screen, as the 1080 exe's stub at 0x601e4c does it: up to 90 Ã—
+/// 350/256, past it (x âˆ’ 90) Ã— 650/256 + 127 (in 1/256: + 0x7f00), arithmetic shift.
+/// Original: the stub at 0x601e4c of cm0102-1080.exe (resolucao.py).
+pub(crate) fn scale_x_1080(x: i32) -> i32 {
+    if x <= 0x5a { x.wrapping_mul(0x15e) >> 8 } else { (x - 0x5a).wrapping_mul(0x28a).wrapping_add(0x7f00) >> 8 }
+}
+
+/// A y of the 800 Ã— 600 layout on the 1920 Ã— 1080 screen: y Ã— 460/256, arithmetic shift.
+/// Original: the stub at 0x601e78 of cm0102-1080.exe (resolucao.py).
+pub(crate) fn scale_y_1080(y: i32) -> i32 {
+    y.wrapping_mul(0x1cc) >> 8
+}
+
+/// The four coordinates x1, y1, x2, y2 scaled (`scale_x_1080`, `scale_y_1080`), as the 1080 exe's stub at 0x601e98
+/// rewrites four stack arguments.
+pub(crate) fn scale_rect_1080(r: [u32; 4]) -> [u32; 4] {
+    [scale_x_1080(r[0] as i32) as u32, scale_y_1080(r[1] as i32) as u32, scale_x_1080(r[2] as i32) as u32, scale_y_1080(r[3] as i32) as u32]
+}
+
+/// The body of `display_add_item` with the fields in an array.
+pub(crate) unsafe fn display_add_item_fields(d: usize, f: DisplayItemFields) -> i16 {
+    type GuioInit = unsafe extern "thiscall" fn(usize, usize, usize, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+    let count = read_i16(d + display_list::ITEM_COUNT);
+    if count >= 0x4af {
+        write_u32(d + display_list::OVERFLOW, 1);
+        return -1;
+    }
+pub(crate) fn wrapped_line(k: usize) -> usize {
+    WRAPPED_LINES + k * WRAPPED_LINE_SIZE
+}
+
+/// Width in pixels of the C string `s` in `font`, through the call the original makes at a site: `rel32` is the
+/// displacement of that call and `next` the address after it. The 1920 Ã— 1080 exe sends the two calls that measure
+/// where a link starts and ends (0x4af58b, 0x4af66f) to a stub of its own that scales the width; the copy follows
+/// whatever the running exe calls.
+pub(crate) unsafe fn width_through_call(rel32: *const i32, next: usize, font: u32, s: usize) -> i32 {
+    let target = next.wrapping_add(exe_immediate(rel32) as usize);
+    let f: unsafe extern "C" fn(u32, usize) -> i32 = core::mem::transmute(target);
+    f(font, s)
+}
+
+/// The 1920 x 1080 exe's stub for the width of a link's text (the two calls of `width_through_call`): the width in the
+/// 800-pixel layout, `font_text_width(font, s) Ã— 800 / width`, with the screen width read where that exe keeps it
+/// (0x5d79f3). Hooked only in the standalone exe, at 0x602174 (in the DLL the 1080 exe's own stub runs).
+/// Original: the stub at 0x602174 of cm0102-1080.exe (resolucao.py), cdecl.
+pub(crate) unsafe extern "C" fn width_in_800_layout(font: u32, s: usize) -> i32 {
+    exe::font_text_width(font as usize, s as *const u8).wrapping_mul(800) / (0x5d79f3 as *const i32).read_unaligned()
+}
+
+/// A local Text for the comparers: a copy of the string (operator new) and of the link list of `t`.
+pub(crate) unsafe fn comp_text_clone(t: usize, with_links: bool) -> [usize; 2] {
+    let mut c = [0usize; 2];
+    let s = read_usize(t + TEXT_STRING);
+    if s != 0 {
+        let n = comp_text_len(s) + 1;
+        c[0] = exe::crt_operator_new(n as u32);
+        core::ptr::copy_nonoverlapping(s as *const u8, c[0] as *mut u8, n);
+    }
+    let l = read_usize(t + TEXT_LINKS);
+    if with_links && l != 0 {
+        c[1] = exe::new_llist(exe::crt_operator_new(0xe));
+        exe::llist_copy_from(c[1], l);
+    }
+    c
+}
+
+/// "%s%s", the format of the appended string.

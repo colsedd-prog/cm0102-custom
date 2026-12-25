@@ -1,0 +1,5 @@
+mutacao tel39_7_sem_texto  6191s engine: 10000000000 comparisons, 0 divergences
+mutacao tel41_2_group_filter 6453s engine: 10000000000 comparisons, 0 divergences
+mutacao tel41_4_fallback_best 6031s engine: 10000000000 comparisons, 0 divergences
+restaurado e recompilado
+FIM
