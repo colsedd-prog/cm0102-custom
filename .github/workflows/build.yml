@@ -17,8 +17,15 @@ jobs:
           targets: i686-pc-windows-msvc
 
       - name: Configure Cargo for cloud runner
+        shell: pwsh
         run: |
-          python -c "import pathlib; pathlib.Path('exe/.cargo/config.toml').write_text('[build]\ntarget = "i686-pc-windows-msvc"\n\n[target.i686-pc-windows-msvc]\nrustflags = ["-C", "target-feature=+crt-static"]\n', encoding='utf-8')"
+          @"
+          [build]
+          target = "i686-pc-windows-msvc"
+
+          [target.i686-pc-windows-msvc]
+          rustflags = ["-C", "target-feature=+crt-static"]
+          "@ | Set-Content -Path exe/.cargo/config.toml -Encoding UTF8
 
       - name: Build cm0102-rust.exe and ddraw.dll
         run: python engenharia-reversa/montar_exe.py
