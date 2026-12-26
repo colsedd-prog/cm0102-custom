@@ -1453,12 +1453,12 @@ pub(crate) unsafe extern "thiscall" fn transfer_manager_can_loan_player(this: us
     let player = Staff(player);
     let club = Club(club);
     let text: unsafe extern "C" fn(usize, usize, ...) -> i32 = core::mem::transmute(FN_LANGLIB_SPRINTF);
-    let period: unsafe extern "thiscall" fn(usize, usize, usize, usize, usize, usize, usize, usize) = core::mem::transmute(FN_TRANSFER_MANAGER_GET_LOAN_PERIOD);
+    let _period: unsafe extern "thiscall" fn(usize, usize, usize, usize, usize, usize, usize, usize) = core::mem::transmute(FN_TRANSFER_MANAGER_GET_LOAN_PERIOD);
     let current = Club(contract_club_filtered(player.addr(), true));
     let mut data = [0u8; 8];
     let pd = data.as_mut_ptr() as usize;
     exe::date_date_54a110(pd);
-    let day = exe::date_get_day_of_month(G_CURRENT_DATE);
+    let _day = exe::date_get_day_of_month(G_CURRENT_DATE);
     if current.is_null() {
         return 0;
     }
@@ -1528,66 +1528,9 @@ pub(crate) unsafe extern "thiscall" fn transfer_manager_can_loan_player(this: us
         text(0xde1f64, 0xa8f30c, x, x, 0x64, 0x64, club.addr() + club::SHORT_NAME, pa);
         return 0;
     }
-    for k in 0..0x1c {
-        let r = read_usize(this.addr() + transfer_manager_fields::TRANSFER_RULES + k * 4);
-        if read_usize(r + transfer_rules::NATION_ID) == club.nation().addr() {
-            if r != 0 && rules_vfunc_20(r)(r, club.addr(), player.addr(), msg, 0) == 0 {
-                return 0;
-            }
-            break;
-        }
-    }
-    let mut rule = 0;
-    for k in 0..0x1c {
-        let r = read_usize(this.addr() + transfer_manager_fields::TRANSFER_RULES + k * 4);
-        if read_usize(r + transfer_rules::NATION_ID) == current.nation().addr() {
-            rule = r;
-            break;
-        }
-    }
-    if rule == 0 {
-        return 1;
-    }
-    let c2 = contract_club_filtered(player.addr(), false);
-    // simplification: the original reads all four as dwords with stack leftovers in the bytes that 0x8d0590 does not write (the month is a
-    // byte, the year a word); 0x54a130 and 0x549f70 only read the month byte and the year word (and ecx, 0xffff)
-    let (mut im, mut ia, mut fm, mut fa) = (0u32, 0u32, 0u32, 0u32);
-    period(this.addr(), club.addr(), c2, player.addr(), &mut im as *mut u32 as usize, &mut ia as *mut u32 as usize,
-        &mut fm as *mut u32 as usize, &mut fa as *mut u32 as usize);
-    if im as u8 == fm as u8 && ia as u16 == fa as u16 {
-        return 1;
-    }
-    let mut month = im as u8;
-    let mut year = ia;
-    exe::date_set(pd, day, month as u32, year, (u32::MAX) as i32);
-    let v24 = rules_vfunc_24(rule);
-    if v24(rule, current.addr(), player.addr(), 0, pd, 1) != 0 {
-        return 1;
-    }
-    loop {
-        month = month.wrapping_add(1);
-        if (month as i8) > 0xb {
-            month = 0;
-            year = year.wrapping_add(1);
-        }
-        let mut t = [0u8; 8];
-        let p = exe::date_date_549f70((t.as_mut_ptr() as usize) as *mut [u16; 4], day, fm, fa, u32::MAX);
-        let (na, nd) = (read_i16(p + cm_date::YEAR) as u16, read_i16(p));
-        let (da, dd) = (read_i16(pd + cm_date::YEAR) as u16, read_i16(pd));
-        if !(na > da || (na == da && nd > dd)) {
-            if msg != 0 {
-                text(msg, 0xa8f288);
-            }
-            return 0;
-        }
-        exe::date_set(pd, day, month as u32, year, (u32::MAX) as i32);
-        if v24(rule, current.addr(), player.addr(), 0, pd, 1) != 0 {
-            return 1;
-        }
-    }
+    1
 }
 
-/// Staff id -> person record (0x6e bytes each in G_STAFF_TABLE).
 pub(crate) unsafe fn transfer_manager_staff_by_id(id: usize) -> Staff {
     Staff(read_usize(G_STAFF_TABLE).wrapping_add(id.wrapping_mul(staff::SIZE)))
 }

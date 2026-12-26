@@ -872,7 +872,7 @@ pub(crate) unsafe extern "C" fn compare_staff_screens_draw_contract_tab(top: i32
 /// routine is hooked.
 /// Original: `staff_screens_draw_profile_tab` (0x87a510, staff_screens.cpp, cdecl).
 pub(crate) unsafe extern "C" fn staff_screens_draw_profile_tab(top: i32, bottom: i32) {
-    let w6: [u8; 6] = [3, 2, 3, 2, 3, 2];
+    let w6: [u8; 8] = [3, 2, 3, 2, 3, 2, 3, 2];
     let w4: [u8; 4] = [3, 2, 3, 2];
     let w2: [u8; 2] = [3, 7];
     let w3: [u8; 3] = [3, 1, 7];
@@ -3085,11 +3085,11 @@ pub(crate) unsafe fn contract_tab_work_permit_text(permit: usize) {
 /// loan from <club>" (linked 0x7d5) or "Given free transfer" wrapped from x 0x238. Each column is padded with empty
 /// rows to the tallest.
 /// Original: part of `staff_screens_draw_profile_tab` (0x87a510, staff_screens.cpp).
-pub(crate) unsafe fn profile_tab_player_attributes(top: i32, bottom: i32, p: Staff, manager: usize, t: *mut usize, weights: &[u8; 6]) {
+pub(crate) unsafe fn profile_tab_player_attributes(top: i32, bottom: i32, p: Staff, manager: usize, t: *mut usize, weights: &[u8; 8]) {
     let lang = staff_tab_lang();
     let format = staff_tab_format();
     let rows = staff_tab_rows(top, bottom, 2);
-    let area = tel26_add_area(current_human_display(), [0x6e, top as u32, 0x30c, bottom as u32, 6, weights.as_ptr() as u32, rows as u32, 0, 1, 0, u32::MAX]);
+    let area = tel26_add_area(current_human_display(), [0x6e, top as u32, 0x30c, bottom as u32, 8, weights.as_ptr() as u32, rows as u32, 0, 1, 0, u32::MAX]);
     exe::training_manager_update_player_training(read_usize(G_TRAINING_MANAGER), p, 0);
     for i in 1..=31u32 {
         let r = profile_row(i as usize - 1);
@@ -3114,6 +3114,7 @@ pub(crate) unsafe fn profile_tab_player_attributes(top: i32, bottom: i32, p: Sta
         lang(r, *s);
         write_u8(r + PROFILE_ROW_VALUE, *code);
     }
+    let attr_colour = |val: i8| -> usize { match val { i8::MIN..=5 => G_GUI_COLOUR_GREY, 6..=10 => G_GUI_COLOUR_PALE_GREY, 11..=14 => G_GUI_COLOUR_YELLOW, 15..=17 => G_GUI_COLOUR_ORANGE, 18..=20 => G_GUI_COLOUR_GREEN, _ => G_GUI_COLOUR_PALE_CYAN } };
     let (counts, tallest) = profile_columns(PROFILE_PLAYER_ROWS, 3, rows);
     let mut col: u32 = 0;
     let mut row: i32 = 0;
@@ -3147,7 +3148,7 @@ pub(crate) unsafe fn profile_tab_player_attributes(top: i32, bottom: i32, p: Sta
             staff_tab_cell(area, col, row, 2, 0, 1, 2, G_GUI_COLOUR_PALE_GREY, JOB_TEXT);
             if (code as i8) >= 0 {
                 format(JOB_TEXT, 0x98806cusize, code as i8 as i32); // "%d" tel08_2 the attribute value
-                staff_tab_cell(area, col + 1, row, 2, 0, 0xc, 2, G_GUI_COLOUR_YELLOW, JOB_TEXT);
+                staff_tab_cell(area, col + 1, row, 2, 0, 0xc, 2, attr_colour(code as i8), JOB_TEXT);
             } else {
                 profile_extra_row_text(code, p, o);
                 if code == 0xfe {
@@ -3168,6 +3169,29 @@ pub(crate) unsafe fn profile_tab_player_attributes(top: i32, bottom: i32, p: Sta
             col += 2;
             row = 0;
             if col + 1 > 5 {
+                let ps = p.player();
+                let hidden: [(&[u8], i8); 12] = [
+                    (b"  Consistency\0", ps.consistency()),
+                    (b"  Dirtiness\0", ps.dirtiness()),
+                    (b"  Imp. Matches\0", ps.important_matches()),
+                    (b"  Inj. Proneness\0", read_i8(ps.addr() + 0x2d)),
+                    (b"  Versatility\0", read_i8(ps.addr() + 0x43)),
+                    (b"  Adaptability\0", read_i8(p.addr() + 0x55)),
+                    (b"  Ambition\0", read_i8(p.addr() + 0x56)),
+                    (b"  Loyalty\0", read_i8(p.addr() + 0x5a)),
+                    (b"  Pressure\0", read_i8(p.addr() + 0x5b)),
+                    (b"  Professionalism\0", read_i8(p.addr() + 0x5c)),
+                    (b"  Sportsmanship\0", read_i8(p.addr() + 0x5d)),
+                    (b"  Temperament\0", read_i8(p.addr() + 0x5e)),
+                ];
+                let mut hrow: i32 = 0;
+                for (label, val) in hidden.iter() {
+                    staff_tab_cell(area, 6, hrow, 2, 0, 1, 2, G_GUI_COLOUR_PALE_GREY, label.as_ptr() as usize);
+                    format(JOB_TEXT, 0x98806cusize, *val as i32);
+                    staff_tab_cell(area, 7, hrow, 2, 0, 0xc, 2, attr_colour(*val), JOB_TEXT);
+                    hrow += 1;
+                }
+                profile_blank_rows(area, 6, &mut hrow, tallest);
                 return;
             }
         }

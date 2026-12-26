@@ -8282,7 +8282,7 @@ pub(crate) unsafe extern "C" fn staff_is_transfer_listed_or_requested(person: us
 pub(crate) unsafe fn attribute_rating(v: f64) -> u8 {
     let x = v * read_f64(rdata::F64_0_05) + read_f64(rdata::F64_10);
     let z = (x * x * read_f64(rdata::F64_0_1) + x) * read_f64(rdata::F64_0_3333333333) + read_f64(rdata::F64_0_5); // arredonda;
-    let (minimo, maximo) = (read_f64(rdata::F64_1), read_f64(rdata::F64_20));
+    let (minimo, maximo) = (read_f64(rdata::F64_1), 127.0);
     ftol(if z > minimo {
         if z < maximo {
             z
