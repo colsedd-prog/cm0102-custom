@@ -458,9 +458,7 @@ unsafe fn write_jmp(at: *mut u8, to: usize) {
 /// start, and before the detours, which then see the same as in cm0102-1080.exe). A swap whose bytes are not the
 /// "before" ones (nor already the "after" ones) is left out and goes to the log (exe with a third-party patch).
 pub unsafe fn apply_resolution() {
-    if win::texto_ambiente("CM_RESOLUCAO") != "1080" {
-        return;
-    }
+    // Always apply 1024x768 resolution
     // remove the variable from the environment before the exe's CRT copies it to the heap (the CRT runs after DllMain):
     // one extra variable shifts the heap and changes the career (see simular.py, rodar)
     let name: Vec<u16> = "CM_RESOLUCAO\0".encode_utf16().collect();
