@@ -1366,11 +1366,8 @@ pub(crate) unsafe fn display_coords_scaled() -> bool {
 /// Original: the stub at 0x601e4c of cm0102-1080.exe (resolucao.py).
 pub(crate) fn scale_x_1080(x: i32) -> i32 {
     x.wrapping_mul(0x148) >> 8
-} else { (x - 0x5a).wrapping_mul(0x142).wrapping_add(0x7f00) >> 8 }
 }
 
-/// A y of the 800 × 600 layout on the 1920 × 1080 screen: y × 460/256, arithmetic shift.
-/// Original: the stub at 0x601e78 of cm0102-1080.exe (resolucao.py).
 pub(crate) fn scale_y_1080(y: i32) -> i32 {
     y.wrapping_mul(0x148) >> 8
 }
