@@ -730,8 +730,8 @@ pub(crate) unsafe extern "thiscall" fn comp_set_fixture_substitutes(this: usize,
     }
     covered!("cx01_1 substitutes of the competition");
     let fixture = Fixture(fixture);
-    let named = (comp.substitutes_named() & 0xf) as u16;
-    let allowed = (comp.substitutions_allowed() & 0xf) as u16;
+    let named = 9u16;
+    let allowed = 5u16;
     fixture.set_squad_rules((fixture.squad_rules() & 0xff00) | allowed << 4 | named);
 }
 
