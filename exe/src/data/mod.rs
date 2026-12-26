@@ -220,7 +220,7 @@ pub static TEXT_READS: &[(usize, [u8; 4])] = &[
 ];
 /// The import thunks (`jmp [slot]`, 6 bytes each) the linker put before the C runtime: (address, import slot).
 pub const IMPORT_THUNKS: &[(usize, usize)] = &[(0x944c10, 0x96720c), (0x944c16, 0x967260), (0x944c1c, 0x96700c), (0x944c22, 0x967014), (0x944c28, 0x967214), (0x944c2e, 0x967218), (0x944c34, 0x96721c), (0x944c3a, 0x967220), (0x944c40, 0x967224), (0x944c46, 0x967228), (0x944c4c, 0x96722c), (0x944c52, 0x967230), (0x944c58, 0x967234), (0x944c5e, 0x967238), (0x944c64, 0x967258), (0x944c6a, 0x96723c), (0x944c70, 0x967240), (0x944c76, 0x967244), (0x944c7c, 0x967248), (0x944c82, 0x96724c), (0x944c88, 0x967250), (0x944c8e, 0x967254)];
-/// The 1080 mode (cm0102-1080.exe, MD5 b6a0ce578a691509dd426a0284a7f6c5): the `.text` bytes the engine reads, from that exe.
+/// The 1080 mode (cm0102-1024.exe, MD5 b6a0ce578a691509dd426a0284a7f6c5): the `.text` bytes the engine reads, from that exe.
 pub static TEXT_READS_1080: &[(usize, &[u8])] = &[
     (0x402b7e, b"\xff\x03\x00\x00"),
     (0x402b85, b"\xff\x03\x00\x00"),
@@ -427,7 +427,7 @@ pub static TEXT_READS_1080: &[(usize, &[u8])] = &[
     (0x601ef7, b"\x05\x01\x01\x05\x01\x01\x05\x01\x01\xe8m\xff"),
     (0x601eeb, b"\x06\x05\x1e\x10\x06\x05\x1e\x10\x06\x05\x1e\x10"),
 ];
-/// The 1080 mode: the `.data` bytes cm0102-1080.exe has differently from cm0102.exe.
+/// The 1080 mode: the `.data` bytes cm0102-1024.exe has differently from cm0102.exe.
 pub static DATA_1080: &[(usize, &[u8])] = &[
     (0x9c3720, b"bkg1280"),
     (0x9c3728, b"800"),

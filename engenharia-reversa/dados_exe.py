@@ -215,10 +215,10 @@ def texto_1080(pe, nome):
     b = open(EXE_1080, 'rb').read()
     md5 = hashlib.md5(b).hexdigest()
     lidos = [(a, 4) for a in sorted(leituras_text(nome))] + LEITURAS_1080_EXTRA
-    L = [f'/// The 1080 mode (cm0102-1080.exe, MD5 {md5}): the `.text` bytes the engine reads, from that exe.',
+    L = [f'/// The 1080 mode (cm0102-1024.exe, MD5 {md5}): the `.text` bytes the engine reads, from that exe.',
          'pub static TEXT_READS_1080: &[(usize, &[u8])] = &[']
     L += ['    (%#x, b"%s"),' % (a, literal(b[a - BASE:a - BASE + n])) for a, n in lidos]
-    L += ['];', '/// The 1080 mode: the `.data` bytes cm0102-1080.exe has differently from cm0102.exe.',
+    L += ['];', '/// The 1080 mode: the `.data` bytes cm0102-1024.exe has differently from cm0102.exe.',
           'pub static DATA_1080: &[(usize, &[u8])] = &[']
     orig = pe.__data__
     for s in pe.sections:
